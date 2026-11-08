@@ -672,6 +672,23 @@
   color: #ff9800; /* Оранжевый цвет кода */
   font-family: monospace;
 }
+        .modal-content {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+  margin: 5% auto; 
+  padding: 25px;
+  border: 2px solid #4CAF50;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 650px;
+  position: relative;
+  box-shadow: 0 0 25px rgba(76, 175, 80, 0.4);
+  font-family: inherit;
+  
+  /* ВОТ ЭТИ ДВЕ СТРОЧКИ НУЖНО ДОБАВИТЬ: */
+  max-height: 85vh; /* Ограничиваем высоту 85% от экрана */
+  overflow-y: auto; /* Включаем прокрутку внутри окна */
+}
     </style>
 </head>
 <body>
