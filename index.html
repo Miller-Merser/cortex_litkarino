@@ -577,6 +577,101 @@
                 font-size: 0.6rem;
             }
         }
+        /* Кнопка на лендинге */
+.mc-btn {
+  background-color: #4CAF50;
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: inherit; /* Чтобы шрифт был как на сайте */
+  font-weight: bold;
+}
+.mc-btn:hover { 
+  background-color: #45a049; 
+  transform: scale(1.05); /* Немного увеличивается при наведении */
+}
+
+/* Стили модалки (окна) */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 1000; 
+  left: 0; top: 0; 
+  width: 100%; height: 100%; 
+  background-color: rgba(0,0,0,0.8); /* Темный прозрачный фон */
+  backdrop-filter: blur(5px); /* Размытие фона (если браузер поддерживает) */
+}
+.modal-content {
+  background-color: #1a1a1a; /* Темный фон окна */
+  color: #e0e0e0; /* Светлый текст */
+  margin: 5% auto; 
+  padding: 25px;
+  border: 2px solid #4CAF50; /* Зеленая рамка */
+  border-radius: 15px;
+  width: 90%;
+  max-width: 650px;
+  position: relative;
+  box-shadow: 0 0 25px rgba(76, 175, 80, 0.4); /* Зеленое свечение */
+  font-family: inherit;
+}
+.close-btn {
+  color: #aaa;
+  position: absolute;
+  top: 10px; right: 20px;
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+.close-btn:hover { color: white; }
+
+.download-btn {
+  display: block;
+  text-align: center;
+  background-color: #0088cc; /* Синий цвет как у ТГ */
+  color: white;
+  padding: 15px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 25px 0;
+  transition: 0.3s;
+}
+.download-btn:hover { 
+  background-color: #006699; 
+}
+
+.instructions {
+  background: #2a2a2a;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  border-left: 4px solid #4CAF50; /* Зеленая полоска слева */
+}
+.instructions h3 {
+  margin-top: 0;
+  color: #4CAF50;
+}
+.instructions ol {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+.instructions li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.instructions code {
+  background: #111;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: #ff9800; /* Оранжевый цвет кода */
+  font-family: monospace;
+}
     </style>
 </head>
 <body>
@@ -645,6 +740,7 @@
         <!-- ========================================================== -->
 <!--  ИГРЫ CORTEX GAMES                                          -->
 <!-- ========================================================== -->
+        <button id="openMinecraftModal" class="mc-btn">🎮 Minecraft: Находка</button>
 <div class="card" id="games">
     <span class="icon">🎮</span>
     <h2>Наши <span class="highlight">игры</span></h2>
@@ -854,7 +950,80 @@
                 <a href="https://t.me/cortexcorporation" target="_blank" class="btn">💬 Обсудить</a>
             </div>
         </div>
+<!-- Модалка Minecraft -->
+<div id="minecraftModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    
+    <h2>🗺️ Цифровой мир Находки в Minecraft (Java 1.21.8)</h2>
+    
+    <p style="font-size: 16px; line-height: 1.6;">
+      Привет, земляки! Я перенес наш город и его окрестности в Minecraft с помощью утилиты <b>Arnis</b> (генерация по реальным картам OpenStreetMap). Внутри — не просто кубики, а реальная геометрия улиц, домов и гор.
+    </p>
 
+    <!-- Карта -->
+    <img src="https://i.ibb.co/b56189kf/2026-11-09-02-23-43.png" alt="Карта сохранения" style="width: 100%; border-radius: 10px; margin: 15px 0; border: 2px solid #4CAF50;">
+    
+    <!-- СПИСОК -->
+    <div style="background: #222; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+      <h4 style="margin-top: 0; color: #4CAF50; font-size: 18px;">📦 Что внутри:</h4>
+      <ul style="margin-bottom: 0; padding-left: 20px; font-size: 15px; line-height: 1.8; color: #ccc;">
+        <li><b>Города и поселки:</b> Находка, Новолитовск, Волчанцы, Золотая Долина, Владимиро-Александровское (частично), Голубовка (больше половины).</li>
+        <li><b>СНТ:</b> Зеленая дубрава 2 (половина), Тюльпан, Автотранспортник (половина), Восход, Золотой Ранет, Нефтяник, Заря, Строитель (половина), Коммунальник, Находка, Березка, Богульник.</li>
+        <li><b>Природные объекты:</b> Горы Сестра, Брат и Племянник.</li>
+      </ul>
+    </div>
+
+    <!-- БОНУС -->
+    <div style="background: #222; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+      <h4 style="margin-top: 0; color: #FFD700; font-size: 18px;">🎁 Бонус (сделано вручную):</h4>
+      <p style="margin-bottom: 0; color: #ccc;">Дом с огородом (в нем мы и спавнимся).</p>
+    </div>
+
+    <!-- КНОПКА -->
+    <a href="https://t.me/cortexcorporation/4" target="_blank" class="download-btn">📥 Скачать мир (ZIP, 1.4 ГБ)</a>
+    
+    <!-- ИНСТРУКЦИЯ -->
+    <div class="instructions">
+      <h3>🛠️ Установка:</h3>
+      <ol>
+        <li>Скачай ZIP-архив.</li>
+        <li>Распакуй папку с миром в директорию: <br><code>C:/users/(user)/appdata/roaming/.minecraft/saves</code></li>
+        <li>Запускай игру и заходи в мир.</li>
+      </ol>
+      <p style="font-size: 14px; color: #fff; background: #333; padding: 10px; border-radius: 5px; display: inline-block;">
+        <b>Координаты спавна из реальной жизни (Дача):</b> 42°51'16.04"N 132°52'02.64"E
+      </p>
+    </div>
+
+    <!-- БЛАГОДАРНОСТИ -->
+    <p style="font-size: 12px; color: #777; margin-top: 20px; border-top: 1px solid #333; padding-top: 10px;">
+      Картографические данные © Участники OpenStreetMap (ODbL). Сгенерировано в Arnis.
+    </p>
+  </div>
+</div>
+        <script>
+  const modal = document.getElementById("minecraftModal");
+  const btn = document.getElementById("openMinecraftModal");
+  const span = document.getElementsByClassName("close-btn")[0];
+
+  // Открыть по кнопке
+  btn.onclick = function() {
+    modal.style.display = "block";
+  }
+
+  // Закрыть по крестику
+  span.onclick = function() {
+    modal.style.display = "none";
+  }
+
+  // Закрыть при клике мимо окна
+  window.onclick = function(event) {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
     </main>
 
     <!-- ============================================================== -->
